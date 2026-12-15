@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tetra League TR Graph</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <div class="site-title-row">
+        <h1>TETRA LEAGUE TR GRAPH</h1>
+        <span class="site-subtitle">Compare your TETR.IO Tetra Rating (TR) history with friends</span>
+      </div>
+    </header>
+
+    <section class="box controls-box">
+      <form id="add-player-form" class="add-form" autocomplete="off">
+        <label for="username-input" class="form-label">TETR.IO Username(s):</label>
+        <input
+          id="username-input"
+          type="text"
+          placeholder="e.g. yourname or friend1, friend2"
+          spellcheck="false"
+          required
+        >
+        <button type="submit" id="add-btn" class="btn btn-primary">Add Player</button>
+        <button type="button" id="share-btn" class="btn" title="Copy shareable comparison URL">Copy Link</button>
+        <button type="button" id="clear-btn" class="btn">Clear</button>
+      </form>
+      <div class="status-row">
+        <span id="status-msg" class="status-msg">Enter a TETR.IO username above to plot their Tetra League TR history.</span>
+        <button type="button" id="demo-btn" class="link-btn">Load example (turtle vs vexsery)</button>
+      </div>
+    </section>
+
+    <section class="box chart-box">
+      <div class="box-header chart-toolbar">
+        <div class="toolbar-group" role="group" aria-label="Time range">
+          <span class="toolbar-label">Range:</span>
+          <button type="button" class="btn btn-sm range-btn active" data-range="all">All</button>
+          <button type="button" class="btn btn-sm range-btn" data-range="1y">1Y</button>
+          <button type="button" class="btn btn-sm range-btn" data-range="6m">6M</button>
+          <button type="button" class="btn btn-sm range-btn" data-range="3m">3M</button>
+          <button type="button" class="btn btn-sm range-btn" data-range="1m">1M</button>
+          <button type="button" class="btn btn-sm range-btn" data-range="7d">7D</button>
+          <button type="button" id="reset-zoom-btn" class="btn btn-sm hidden">Reset Zoom</button>
+        </div>
+
+        <div class="toolbar-group">
+          <span class="toolbar-label">X-Axis:</span>
+          <label class="inline-opt">
+            <input type="radio" name="x-mode" value="time" checked> Date
+          </label>
+          <label class="inline-opt">
+            <input type="radio" name="x-mode" value="match"> Match #
+          </label>
+        </div>
+
+        <div class="toolbar-group">
+          <label class="inline-opt">
+            <input type="checkbox" id="toggle-ranks" checked> Rank lines
+          </label>
+          <label class="inline-opt">
+            <input type="checkbox" id="toggle-dots"> Match dots
+          </label>
+        </div>
+      </div>
+
+      <div class="canvas-wrap" id="canvas-wrap">
+        <canvas id="tr-canvas"></canvas>
+        <div id="empty-overlay" class="empty-overlay">
+          No players plotted yet. Add your TETR.IO username above to view your TR graph.
+        </div>
+        <div id="chart-tooltip" class="chart-tooltip hidden"></div>
+      </div>
+
+      <div class="chart-footer-hint">
+        Tip: Drag horizontally across the graph to zoom into a period; double-click to reset zoom. Hover a row below to highlight that player.
+      </div>
+    </section>
+
+    <section class="box table-box">
+      <div class="box-header">
+        <strong>Players &amp; Comparison Stats</strong>
+        <span id="range-summary-label" class="muted-note">(All Time)</span>
+      </div>
+      <div class="table-scroll">
+        <table class="stats-table">
+          <thead>
+            <tr>
+              <th title="Toggle visibility on graph">Show</th>
+              <th>Color</th>
+              <th>Player</th>
+              <th>Rank</th>
+              <th class="num">Current TR</th>
+              <th class="num">Peak TR</th>
+              <th class="num">Low TR</th>
+              <th class="num">Net</th>
+              <th class="num">Matches</th>
+              <th class="num">W - L</th>
+              <th class="num">APM / PPS / VS</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="players-tbody">
+            <tr class="empty-row">
+              <td colspan="12">No players added.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      Data fetched from the public TETR.IO Tetra Channel API (<code>ch.tetr.io/api</code>). Up to 8 players can be compared at once; list is saved locally in your browser.
+    </footer>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
